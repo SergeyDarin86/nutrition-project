@@ -146,6 +146,18 @@ public interface NutritionResource {
             @PathVariable("protocol") String protocol
     );
 
+    @Operation(summary = "Форма удаления данных о пользователе.",
+            description = "Удаление пользователя.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200",
+                    description = "Пользователь удален.",
+                    content = @Content(mediaType = "text/html")),
+            @ApiResponse(responseCode = "404",
+                    description = "Пользователь не найден",
+                    content = @Content(mediaType = "text/html")),
+            @ApiResponse(responseCode = "500",
+                    description = "Ошибка сервера")
+    })
     String deletePerson(@PathVariable("id") UUID id);
 
     String people(Model model);
