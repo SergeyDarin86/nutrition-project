@@ -160,6 +160,15 @@ public interface NutritionResource {
     })
     String deletePerson(@PathVariable("id") UUID id);
 
+    @Operation(summary = "Форма отображения всех пользователей.",
+            description = "Выводится список всех зарегистрированных пользователей.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200",
+                    description = "Успешное отображение.",
+                    content = @Content(mediaType = "text/html")),
+            @ApiResponse(responseCode = "500",
+                    description = "Ошибка сервера")
+    })
     String people(Model model);
 
     String newProductType(@ModelAttribute ProductTypeDTO productTypeDTO);
